@@ -1,0 +1,36 @@
+[project]
+name = "agentmemory-mcp"
+version = "0.1.0"
+description = "A self-hosted, model-agnostic memory and permission server for AI agents, speaking MCP."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Your Name" }
+]
+keywords = ["mcp", "ai-agents", "memory", "permissions", "llm", "opa"]
+dependencies = [
+    "mcp>=1.20.0,<2.0.0",
+    "sse-starlette<3.0.0",  # avoids force-upgrading starlette past FastAPI's ceiling (see docs/COMPATIBILITY.md)
+    "sqlite-vec>=0.1.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+embeddings-local = [
+    "sentence-transformers>=3.0.0",
+]
+
+[project.scripts]
+agentmemory = "agentmemory.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agentmemory*"]

@@ -1,0 +1,20 @@
+# Fallback policy format, used when the `opa` binary isn't installed.
+# Mirrors default.rego so behavior is consistent across both backends.
+default: deny
+
+rules:
+  - action: read_calendar
+    allow: true
+
+  - action: recall_memory
+    allow: true
+
+  - action: send_email
+    allow: true
+    requires: [approved_by_user]
+
+  - action: make_purchase
+    allow: true
+    requires: [approved_by_user]
+    # note: the fallback engine does not evaluate numeric thresholds like
+    # `amount <= 50` - install real OPA if you need conditions like that.
