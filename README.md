@@ -100,6 +100,4 @@ pip install -e ".[dev]"
 pytest tests/ -v
 ```
 
-## License
 
-Apache-2.0
